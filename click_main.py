@@ -25,7 +25,7 @@ def configurar_driver(headless: bool = False):
         options.add_argument("--no-sandbox")
     return webdriver.Chrome(options=options)
 
-def votar(vezes, headless=False):
+def votar(vezes, texto, headless=False):
     for i in range(1, vezes + 1):
         print(f"\n🔁 Iniciando iteração {i}/{vezes}")
         driver = configurar_driver(headless)
@@ -38,16 +38,16 @@ def votar(vezes, headless=False):
             # Selecionar "Julia Duarte"
             wait.until(EC.presence_of_all_elements_located((By.XPATH, "//p[contains(@class, 'truncate')]")))
             time.sleep(1)
-            elemento = wait.until(EC.presence_of_element_located((By.XPATH, "//p[contains(text(), 'Julia Duarte')]")))
+            elemento = wait.until(EC.presence_of_element_located((By.XPATH, f"//p[contains(text(), '{texto}')]")))
             driver.execute_script("arguments[0].scrollIntoView({behavior: 'smooth', block: 'center'});", elemento)
             actions.move_to_element(elemento).click().perform()
-            print("✅ Clique em 'Julia Duarte' realizado")
+            print(f"✅ Clique em '{texto}' realizado")
             time.sleep(1)
 
             # Botão votar
             botao = wait.until(EC.element_to_be_clickable((By.XPATH, '//*[@id="radix-:r6:"]/div[3]/button')))
             actions.move_to_element(botao).click().perform()
-            print("✅ Botão após Julia Duarte clicado")
+            print(f"✅ Botão após '{texto}' clicado")
             time.sleep(1)
 
             # Preencher telefone
@@ -83,6 +83,7 @@ if __name__ == "__main__":
         votos = int(input("Quantos votos deseja enviar? "))
         modo = input("Deseja ver o navegador enquanto executa? (s/n): ").strip().lower()
         headless = modo != "s"
-        votar(votos, headless=headless)
+        texto = str(input("Qual o nome do autor da obra? "))
+        votar(votos,texto, headless=headless)
     except ValueError:
         print("❌ Número inválido. Digite apenas números inteiros.")
