@@ -1,2 +1,2 @@
-selenium
-faker
+selenium==4.38.0
+faker==37.12.0
